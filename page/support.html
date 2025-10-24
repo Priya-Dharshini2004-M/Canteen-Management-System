@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - SSM Canteen</title>
+    <link rel="stylesheet" href="../src/css/support.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="../src/image/ssmlogo.jpeg" alt="SSM Logo" class="logo">
+                <h1 class="canteen-title">SSM CANTEEN</h1>
+            </div>
+            
+            <div class="menu-container">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../page/welcome.html" class="nav-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../page/project.html" class="nav-link">
+                            <i class="fas fa-bolt"></i>
+                            <span>Menu's</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../page/about.html" class="nav-link">
+                            <i class="fas fa-address-card"></i>
+                            <span>About Us</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="../page/support.html" class="nav-link">
+                            <i class="fas fa-phone-square"></i>
+                            <span>Support</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../page/login.html" class="nav-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Sign Out</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="support-container">
+        <section class="support-section">
+            <div class="support-header">
+                <h1><i class="fas fa-headset"></i> Customer Support</h1>
+                <p>We're here to help you with any issues or questions</p>
+            </div>
+            
+            <div class="support-content">
+                <div class="support-form">
+                    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+                    <p>Have questions or need help? Send us a message and we'll get back to you soon.</p>
+                    
+                    <form id="supportForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="order">Order Issue</option>
+                                <option value="payment">Payment Problem</option>
+                                <option value="food">Food Quality</option>
+                                <option value="account">Account Help</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="5" placeholder="Describe your issue in detail" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="attachment">Attachment (Optional)</label>
+                            <input type="file" id="attachment">
+                            <small>Upload screenshots or relevant files (max 5MB)</small>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="support-info">
+                    <div class="info-card">
+                        <h2><i class="fas fa-info-circle"></i> Help Center</h2>
+                        <p>Check out our frequently asked questions for quick answers to common issues.</p>
+                        <a href="#" class="faq-link">View FAQs <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h2><i class="fas fa-phone-alt"></i> Contact Information</h2>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0451-244-8800-899(100 lines)</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>ssmietdgl@gmail.com ,</span>
+                            <span>ssmietdgl@ssmiet.ac.in</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>SSM IET, Dindigul - palani Highway, Dindigul - 624002, Tamil Nadu</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h2><i class="fas fa-clock"></i> Support Hours</h2>
+                        <div class="hours-item">
+                            <span>Monday - Friday</span>
+                            <span>9:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span>Saturday</span>
+                            <span>10:00 AM - 4:00 PM</span>
+                        </div>
+                        <div class="hours-item">
+                            <span>Sunday</span>
+                            <span>Closed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="faq-section">
+            <div class="section-header">
+                <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                <p>Quick answers to common questions</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I place an order?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To place an order, simply browse our menu, add items to your cart, and proceed to checkout. You can select your preferred payment method and delivery time during checkout.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What payment methods do you accept?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept UPI payments (Google Pay, PhonePe, etc.), credit/debit cards, net banking, and cash on delivery.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How can I track my order?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>After placing an order, you can track its status in the "Order Status" section of your dashboard. You'll receive updates as your order is prepared and delivered.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if I have food allergies?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Please mention any food allergies in the special instructions when placing your order. Our kitchen staff will take necessary precautions.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I cancel my order?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Orders can be canceled within 5 minutes of placement. After that, please contact our support team immediately to check if cancellation is possible.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="reviews-section">
+            <div class="section-header">
+                <h2><i class="fas fa-star"></i> Customer Reviews</h2>
+                <p>What our customers say about us</p>
+            </div>
+            
+            <div class="reviews-container" id="reviewList">
+                <!-- Reviews will be dynamically loaded here -->
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="https://via.placeholder.com/50" alt="Customer">
+                            <div class="reviewer-info">
+                                <h3>Ramesh Kumar</h3>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-date">
+                            March 15, 2025
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>The food quality is excellent and the delivery is always on time. The online ordering system makes it so convenient to get food between classes.</p>
+                    </div>
+                </div>
+                
+                <div class="review-item">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <img src="https://via.placeholder.com/50" alt="Customer">
+                            <div class="reviewer-info">
+                                <h3>Priya S</h3>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-date">
+                            February 28, 2025
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        <p>Love the variety in the menu! The canteen staff is very helpful when I have special requests. The mobile app is user-friendly too.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="add-review">
+                <h3><i class="fas fa-edit"></i> Share Your Experience</h3>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewName">Your Name</label>
+                        <input type="text" id="reviewName" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewRating">Rating</label>
+                        <div class="rating-input">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                            <input type="hidden" id="reviewRating" value="0" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewText">Your Review</label>
+                        <textarea id="reviewText" rows="3" placeholder="Share your experience with us" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-share"></i> Submit Review
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../src/image/ssmlogo.jpeg" alt="SSM Logo">
+                <h3>SSM Canteen</h3>
+                <p>Order your favorite food online</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../page/welcome.html">Home</a></li>
+                    <li><a href="../page/project.html">Menu</a></li>
+                    <li><a href="../page/about.html">About Us</a></li>
+                    <li><a href="../page/support.html">Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> SSM IET, Dindigul, Tamil Nadu</p>
+                <p><i class="fas fa-phone"></i> 0451-244-8800-899</p>
+                <p><i class="fas fa-envelope"></i> ssmietdgl@ssmiet.ac.in</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 SSM Canteen Management System. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../src/js/support.js"></script>
+</body>
+</html>

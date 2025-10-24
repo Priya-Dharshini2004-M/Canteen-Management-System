@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - SSM Canteen</title>
+    <link rel="stylesheet" href="../src/css/confirmation.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="confirmation-box">
+            <div class="tick-animation">
+                <div class="tick-circle"></div>
+                <div class="tick-stem"></div>
+                <div class="tick-kick"></div>
+            </div>
+            <h1>Order Confirmed!</h1>
+            <p class="order-token" id="orderToken">Generating your order token...</p>
+            <p class="confirmation-message">Thank you for your order. Your food is being prepared.</p>
+            <div class="order-summary" id="orderSummary">
+                <!-- Order details will be loaded here -->
+            </div>
+            <button class="back-to-menu" onclick="window.location.href='../page/project.html'">
+                <i class="fas fa-utensils"></i> Back to Menu
+            </button>
+        </div>
+    </div>
+
+    <script src="../src/js/confirmation.js"></script>
+</body>
+</html>

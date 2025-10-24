@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSM Canteen - Owner Dashboard</title>
+    <link rel="stylesheet" href="../src/css/sys.css">
+    <link rel="stylesheet" href="../src/css/owner.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                <img src="../src/image/ssmlogo.jpeg" alt="SSM Logo" class="logo">
+                <h1 class="canteen-title">SSM CANTEEN - OWNER</h1>
+            </div>
+            
+            <div class="menu-container">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="../page/owner.html" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" id="foodManagementTab">
+                            <i class="fas fa-hamburger"></i>
+                            <span>Food Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" id="analyticsTab">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../page/login.html" class="nav-link">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="owner-dashboard">
+        <!-- Dashboard Section (default view) -->
+        <section id="dashboardSection">
+            <!-- Dashboard Summary Cards -->
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="card-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Pending Orders</h3>
+                        <span id="pendingCount">0</span>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="card-icon preparing">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Preparing</h3>
+                        <span id="preparingCount">0</span>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="card-icon ready">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Ready for Pickup</h3>
+                        <span id="readyCount">0</span>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="card-icon completed">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Completed</h3>
+                        <span id="completedCount">0</span>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon revenue">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Today's Revenue</h3>
+                        <span id="revenueCount">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="orders-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Recent Orders</h2>
+                    <div class="order-controls">
+                        <div class="search-container">
+                            <input type="text" placeholder="Search orders..." class="search-input" id="orderSearch">
+                            <button class="search-btn"><i class="fas fa-search"></i></button>
+                        </div>
+                        <button class="refresh-btn" onclick="refreshOrders()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="status-tabs">
+                    <button class="status-tab active" data-status="all">All Orders</button>
+                    <button class="status-tab" data-status="pending">Pending</button>
+                    <button class="status-tab" data-status="preparing">Preparing</button>
+                    <button class="status-tab" data-status="ready">Ready</button>
+                    <button class="status-tab" data-status="completed">Completed</button>
+                </div>
+                
+                <div class="orders-table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Token</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Order Time</th>
+                                <th>Delivery Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <tr class="no-orders">
+                                <td colspan="8">
+                                    <i class="fas fa-clipboard"></i>
+                                    <p>No orders found</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="page-btn disabled">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="page-number">1</span>
+                    <button class="page-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Food Management Section -->
+        <section id="foodManagementSection" class="hidden">
+            <div class="section-header">
+                <h2><i class="fas fa-hamburger"></i> Food Items Management</h2>
+                <button class="add-food-btn" onclick="showAddFoodModal()">
+                    <i class="fas fa-plus"></i> Add New Food Item
+                </button>
+            </div>
+            
+            <div class="food-categories">
+                <button class="category-btn active" data-category="all">All Items</button>
+                <button class="category-btn" data-category="starters">Starters</button>
+                <button class="category-btn" data-category="breakfast">Breakfast</button>
+                <button class="category-btn" data-category="lunch">Lunch</button>
+                <button class="category-btn" data-category="snacks">Snacks</button>
+                <button class="category-btn" data-category="drinks">Drinks</button>
+            </div>
+            
+            <div class="food-items-grid" id="foodItemsGrid">
+                <!-- Food items will be loaded here -->
+                <div class="no-food-items">
+                    <i class="fas fa-utensils"></i>
+                    <p>No food items found</p>
+                    <button class="add-food-btn" onclick="showAddFoodModal()">
+                        <i class="fas fa-plus"></i> Add Your First Food Item
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analyticsSection" class="hidden">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Sales Analytics</h2>
+                <div class="analytics-period">
+                    <select id="analyticsPeriod" onchange="loadAnalytics()">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="analytics-cards">
+                <div class="analytics-card">
+                    <h3>Total Revenue</h3>
+                    <div class="analytics-value" id="totalRevenue">₹0</div>
+                    <div class="analytics-change" id="revenueChange">
+                        <i class="fas fa-caret-up"></i> 0%
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h3>Total Orders</h3>
+                    <div class="analytics-value" id="totalOrders">0</div>
+                    <div class="analytics-change" id="ordersChange">
+                        <i class="fas fa-caret-up"></i> 0%
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h3>Avg. Order Value</h3>
+                    <div class="analytics-value" id="avgOrderValue">₹0</div>
+                    <div class="analytics-change" id="avgOrderChange">
+                        <i class="fas fa-caret-up"></i> 0%
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Revenue Trend</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Top Selling Items</h3>
+                    <canvas id="topItemsChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Order Status Distribution</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Hourly Sales</h3>
+                    <canvas id="hourlyChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="top-items-table">
+                <h3><i class="fas fa-star"></i> Top 10 Selling Items</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Item Name</th>
+                            <th>Category</th>
+                            <th>Quantity Sold</th>
+                            <th>Total Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody id="topItemsTable">
+                        <!-- Top items will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderDetailsModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="window.location.href='../page/owner_dashboard.html'">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <h2>Order Details - <span id="modalOrderToken"></span></h2>
+                    <div class="order-status-badge" id="modalOrderStatus"></div>
+                </div>
+                
+                <div class="order-customer-info">
+                    <h3><i class="fas fa-user"></i> Customer Information</h3>
+                    <p><strong>Name:</strong> <span id="modalCustomerName"></span></p>
+                    <p><strong>Order Time:</strong> <span id="modalOrderTime"></span></p>
+                    <p><strong>Delivery Time:</strong> <span id="modalDeliveryTime"></span></p>
+                    <p><strong>Payment Method:</strong> <span id="modalPaymentMethod"></span></p>
+                </div>
+                
+                <div class="order-items">
+                    <h3><i class="fas fa-utensils"></i> Items Ordered</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modalOrderItems">
+                            <!-- Items will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="order-totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="modalSubtotal">₹0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (5%):</span>
+                        <span id="modalTax">₹0.00</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Total:</span>
+                        <span id="modalTotal">₹0.00</span>
+                    </div>
+                </div>
+                
+                <div class="order-notes">
+                    <h3><i class="fas fa-sticky-note"></i> Special Instructions</h3>
+                    <p id="modalOrderNotes">No special instructions</p>
+                </div>
+                
+                <div class="order-actions" id="modalOrderActions">
+                    <!-- Action buttons will be inserted here based on status -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Food Item Modal -->
+    <div class="modal" id="foodItemModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <h2 id="foodModalTitle">Add New Food Item</h2>
+                </div>
+                
+                <form id="foodItemForm" onsubmit="saveFoodItem(event)">
+                    <input type="hidden" id="foodItemId">
+                    
+                    <div class="form-group">
+                        <label for="foodName">Food Name</label>
+                        <input type="text" id="foodName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foodCategory">Category</label>
+                        <select id="foodCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="starters">Starters</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="snacks">Snacks</option>
+                            <option value="drinks">Drinks</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foodPrice">Price (₹)</label>
+                        <input type="number" id="foodPrice" min="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foodDescription">Description</label>
+                        <textarea id="foodDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Food Type</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="foodType" value="veg" checked>
+                                <span class="veg-icon"><i class="fas fa-dot-circle"></i></span> Vegetarian
+                            </label>
+                            <label>
+                                <input type="radio" name="foodType" value="nonveg">
+                                <span class="nonveg-icon"><i class="fas fa-dot-circle"></i></span> Non-Vegetarian
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foodImage">Image URL</label>
+                        <input type="text" id="foodImage" placeholder="Enter image URL">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Tags</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" name="foodTags" value="popular">
+                                <span class="tag popular"><i class="fas fa-star"></i> Popular</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="foodTags" value="spicy">
+                                <span class="tag spicy"><i class="fas fa-pepper-hot"></i> Spicy</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" name="foodTags" value="new">
+                                <span class="tag new"><i class="fas fa-certificate"></i> New</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeFoodModal()">Cancel</button>
+                        <button type="submit" class="save-btn">Save Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="../src/js/owner.js"></script>
+</body>
+</html>
